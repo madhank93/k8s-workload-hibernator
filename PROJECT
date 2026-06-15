@@ -14,7 +14,7 @@ resources:
     namespaced: true
   controller: true
   domain: madhan.app
-  group: apps
+  group: hibernate
   kind: HibernationSchedule
   path: github.com/madhank93/k8s-workload-hibernator/api/v1alpha1
   version: v1alpha1

@@ -24,7 +24,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 
-	appsv1alpha1 "github.com/madhank93/k8s-workload-hibernator/api/v1alpha1"
+	hibernatev1alpha1 "github.com/madhank93/k8s-workload-hibernator/api/v1alpha1"
 )
 
 // HibernationScheduleReconciler reconciles a HibernationSchedule object
@@ -33,9 +33,9 @@ type HibernationScheduleReconciler struct {
 	Scheme *runtime.Scheme
 }
 
-// +kubebuilder:rbac:groups=apps.madhan.app,resources=hibernationschedules,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=apps.madhan.app,resources=hibernationschedules/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=apps.madhan.app,resources=hibernationschedules/finalizers,verbs=update
+// +kubebuilder:rbac:groups=hibernate.madhan.app,resources=hibernationschedules,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=hibernate.madhan.app,resources=hibernationschedules/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=hibernate.madhan.app,resources=hibernationschedules/finalizers,verbs=update
 
 // Reconcile is part of the main kubernetes reconciliation loop which aims to
 // move the current state of the cluster closer to the desired state.
@@ -57,7 +57,7 @@ func (r *HibernationScheduleReconciler) Reconcile(ctx context.Context, req ctrl.
 // SetupWithManager sets up the controller with the Manager.
 func (r *HibernationScheduleReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
-		For(&appsv1alpha1.HibernationSchedule{}).
+		For(&hibernatev1alpha1.HibernationSchedule{}).
 		Named("hibernationschedule").
 		Complete(r)
 }

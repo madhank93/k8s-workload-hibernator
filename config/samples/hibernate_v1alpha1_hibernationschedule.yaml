@@ -1,4 +1,4 @@
-apiVersion: apps.madhan.app/v1alpha1
+apiVersion: hibernate.madhan.app/v1alpha1
 kind: HibernationSchedule
 metadata:
   labels:
